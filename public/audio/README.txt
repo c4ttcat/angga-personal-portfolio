@@ -1,0 +1,1 @@
+Tambahkan file MP3 milik Anda ke folder ini dengan nama persis berikut:\n\nwhatever.mp3\ndont-look-back-in-anger.mp3\nwonderwall.mp3\nstand-by-me.mp3\nslide-away.mp3\n\nPlayer membaca file dari path /audio/nama-file.mp3.\nFile audio tidak disertakan dalam ZIP; gunakan MP3 yang Anda miliki hak/izin untuk digunakan.\n
