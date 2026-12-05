@@ -31,7 +31,7 @@ const PORTFOLIO_CONFIG = {
   discordUrl: 'https://discord.com/users/712648270492467233',
   // FIG 01 — 35mm Portrait (Walking Portrait)
   portraitPhoto: '/images/35mm.webp',
-  // FIG 02 — Bros (Photos rotate every 5 seconds)
+  // FIG 02 — Bro's (Photos rotate every 5 seconds)
   brosPhotos: [
     { src: '/images/fig02.webp', alt: "Original group photo" },
     { src: '/images/farhan-friends.webp', alt: "Photo with a friend" },
@@ -590,6 +590,23 @@ export default function App() {
     socials: '/images/oasis-bg/contact-crowd.jpg',
   };
 
+  // Warm the browser image cache before the visitor navigates between sections.
+  // This reduces first-transition stutter, especially on mobile connections/devices.
+  useEffect(() => {
+    const backgroundUrls = [
+      '/images/oasis-bg/intro-concert.jpg',
+      '/images/oasis-bg/about-band.jpg',
+      '/images/oasis-bg/identities-backstage.jpg',
+      '/images/oasis-bg/stats-blue-era.webp',
+      '/images/oasis-bg/contact-crowd.jpg',
+    ];
+    backgroundUrls.forEach((url) => {
+      const image = new Image();
+      image.decoding = 'async';
+      image.src = url;
+    });
+  }, []);
+
   const identities = [
     {
       number: '01',
@@ -616,7 +633,7 @@ export default function App() {
         <AnimatePresence initial={false} mode="sync">
           <motion.div
             key={activeSection}
-            className="absolute inset-0 bg-cover bg-center"
+            className="section-bg-motion absolute inset-0 bg-cover bg-center"
             style={{ backgroundImage: `url("${sectionBackgrounds[activeSection] || sectionBackgrounds.hero}")` }}
             initial={{ opacity: 0, scale: 1.055 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -630,6 +647,23 @@ export default function App() {
 
       {/* Google Fonts & Custom Vintage Styling */}
       <style>{`
+        /* Mobile performance: keep the visual identity, remove costly full-screen filters. */
+        @media (max-width: 767px) {
+          .section-bg-motion {
+            transform: none !important;
+            transition: opacity 380ms ease-in-out !important;
+            will-change: opacity;
+          }
+          .oasis-grain,
+          .film-grain {
+            display: none !important;
+          }
+          [class*="backdrop-blur"] {
+            -webkit-backdrop-filter: none !important;
+            backdrop-filter: none !important;
+          }
+        }
+
         .oasis-grain { background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E"); }
         @import url('https://fonts.googleapis.com/css2?family=Abril+Fatface&family=IBM+Plex+Mono:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,900&display=swap');
 
@@ -1002,9 +1036,9 @@ export default function App() {
                 </div>
               </EditorialReveal>
 
-              {/* Secondary Staggered Aesthetic Photographs (FIG 02 Bros & FIG 03 Scenery) */}
+              {/* Secondary Staggered Aesthetic Photographs (FIG 02 Bro's & FIG 03 Scenery) */}
               <div className="grid grid-cols-2 gap-5 pt-2">
-                {/* FIG 02 — Bros (Group Photo) */}
+                {/* FIG 02 — Bro's (Group Photo) */}
                 <EditorialReveal delay={220}>
                   <div className="bg-[#FAF7F0] p-3 pb-6 border border-[#141D17]/20 shadow-[6px_6px_0px_#6E5D4F] rotate-2 hover:rotate-0 transition-transform duration-500">
                     <div className="aspect-square bg-[#242B28] relative overflow-hidden border border-[#141D17]/15">
